@@ -1,6 +1,8 @@
 {
   "name": "prisma-gun",
   "version": "0.1.0",
+  "description": "Connect Prisma Client model calls to Gun peers - schemaless, syncable storage without SQL.",
+  "license": "MIT",
   "type": "module",
   "main": "./index.js",
   "exports": {
@@ -10,6 +12,30 @@
       "default": "./records.js"
     }
   },
+  "files": [
+    "index.js",
+    "records.js",
+    "records.d.ts",
+    "record-queries.js",
+    "records-peer.js",
+    "relay.js",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kucos-v2/prisma-gun.git"
+  },
+  "keywords": [
+    "prisma",
+    "gun",
+    "adapter",
+    "realtime",
+    "database"
+  ],
+  "author": "Sebastian Korotkiewicz",
   "dependencies": {
     "@prisma/driver-adapter-utils": "^7.0.0",
     "gun": "^0.2020.1240"

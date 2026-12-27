@@ -2,9 +2,17 @@
 
 Prisma Gun connects Prisma Client model calls to Gun peers. After the one-time client setup, supported queries such as `db.user.create()` and `db.user.findMany()` work through the same Prisma model API. Gun stores the records directly.
 
-## Use it in another Prisma project
+## Install
 
-Copy `prisma-gun/` into your project and install it as a local dependency with `npm install ./prisma-gun`. Start the included relay with `node prisma-gun/relay.js`, or connect to your own private Gun peer.
+```sh
+npm install prisma-gun
+```
+
+Start the included relay (or connect to your own Gun peer):
+
+```sh
+node node_modules/prisma-gun/relay.js
+```
 
 ```dotenv
 DATABASE_URL=http://localhost:8765/gun
