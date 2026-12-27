@@ -1,6 +1,6 @@
 {
   "name": "prisma-gun",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Connect Prisma Client model calls to Gun peers - schemaless, syncable storage without SQL.",
   "license": "MIT",
   "type": "module",
