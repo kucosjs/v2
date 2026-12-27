@@ -1,6 +1,6 @@
 {
   "name": "prisma-gun",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "Connect Prisma Client model calls to Gun peers - schemaless, syncable storage without SQL.",
   "license": "MIT",
   "type": "module",
@@ -26,7 +26,8 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/kucos-v2/prisma-gun.git"
+    "url": "https://github.com/kucosjs/v2.git",
+    "directory": "prisma-gun"
   },
   "keywords": [
     "prisma",
