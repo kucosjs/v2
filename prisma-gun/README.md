@@ -1,6 +1,6 @@
 # Prisma Gun
 
-Prisma Gun connects Prisma Client model calls to Gun peers. After the one-time client setup, supported queries such as `db.user.create()` and `db.user.findMany()` work through the same Prisma model API. Gun stores the records directly.
+Connect Prisma Client model calls to Gun peers — schemaless, syncable storage without SQL.
 
 ## Install
 
@@ -8,23 +8,23 @@ Prisma Gun connects Prisma Client model calls to Gun peers. After the one-time c
 npm install prisma-gun
 ```
 
-Start the included relay (or connect to your own Gun peer):
+## Start a Gun relay
 
 ```sh
 node node_modules/prisma-gun/relay.js
 ```
 
-```dotenv
-DATABASE_URL=http://localhost:8765/gun
-```
+Or connect to your own Gun peer.
 
-Initialize your generated Prisma Client once with `withGun`.
+## Set up Prisma
+
+Generate your Prisma Client, then wrap it with `withGun`.
 
 ```js
 import { PrismaClient } from './generated/prisma/client.js';
 import { gunStubAdapter, withGun } from 'prisma-gun';
 
-const peers = process.env.DATABASE_URL.split(',').map((peer) => peer.trim());
+const peers = process.env.DATABASE_URL?.split(',').map((s) => s.trim()) ?? [];
 
 export const db = withGun(new PrismaClient({ adapter: gunStubAdapter }), {
   peers,
@@ -32,8 +32,41 @@ export const db = withGun(new PrismaClient({ adapter: gunStubAdapter }), {
 });
 ```
 
-Use your project's generated client import path and load your environment before this module runs. The supplied stub matches the Prisma client's `sqlite` provider metadata. Model operations go to Gun, and Gun initializes its own records on first use.
+```dotenv
+DATABASE_URL=http://localhost:8765/gun
+```
 
-`withGun` supports basic CRUD, count, scalar filters, sorting, and offset pagination on models with a single `id`. Supply required fields explicitly.
+## Usage
 
-For relational queries and transactions, `prisma-gun/records` exposes `withGunRecords`. Supply your own model keys, defaults, and relation metadata. Use one writer per record namespace.
+```ts
+await db.user.create({ data: { email: 'ada@example.com', name: 'Ada' } });
+await db.user.findMany({ where: { name: { contains: 'A' } }, take: 10 });
+await db.user.count({ where: { name: { equals: 'Ada' } } });
+```
+
+`withGun` supports create, createMany, findUnique, findFirst, findMany, count, update, updateMany, upsert, delete, deleteMany, plus scalar filters, sorting, and offset pagination on models with a single `id`.
+
+## Relational queries and transactions
+
+For relations and transactions, use `prisma-gun/records`:
+
+```ts
+import { withGunRecords } from 'prisma-gun/records';
+
+const db = withGunRecords(prisma, {
+  peer: 'http://localhost:8765/gun',
+  name: 'my-app',
+  models: {
+    user: {
+      key: ['id'],
+      defaults: () => ({ createdAt: new Date().toISOString() }),
+    },
+  },
+});
+```
+
+See `records.d.ts` for the full model definition type.
+
+## License
+
+MIT
